@@ -1,18 +1,30 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000';
-async function request(path, options = {}) {
-  const response = await fetch(BASE_URL + path, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  })
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 
-  if (!response.ok) {
-    const problem = await response.json().catch(() => ({}))
-    throw new Error(problem.detail ?? `Request failed with ${response.status}`)
+async function request(path, options) {
+  const res = await fetch(`${API_URL}${path}`, options)
+
+  if (!res.ok) {
+    let detail = `Request failed (${res.status})`
+    try {
+      const body = await res.json()
+      if (body.detail) detail = body.detail
+    } catch {
+      // The error response had no JSON body. Keep the status message.
+    }
+    throw new Error(detail)
   }
 
-  return response.json()
+  return res.json()
 }
 
-export function getHealth(){
-    return request("/api/health")
+export function getThemes() {
+  return request('/api/themes')
+}
+
+export function createRound(body) {
+  return request('/api/round', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
 }

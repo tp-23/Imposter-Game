@@ -1,0 +1,34 @@
+{
+  "id": "street-food",
+  "name": "Street food",
+  "emoji": "🥘",
+  "words": {
+    "easy": [
+      { "word": "Pani puri", "hint": "Crisp spheres, spicy water, one bite each." },
+      { "word": "Vada pav", "hint": "A fried potato dumpling in a bun, Mumbai's lunch." },
+      { "word": "Chole bhature", "hint": "Chickpeas and a puffed fried bread, Sunday morning." },
+      { "word": "Dosa", "hint": "A thin crisp crepe, folded over potatoes." },
+      { "word": "Samosa", "hint": "A triangle, hot inside, always with green chutney." },
+      { "word": "Pav bhaji", "hint": "Mashed vegetables with a buttered bun, and a lot of butter." },
+      { "word": "Jalebi", "hint": "Orange spirals, soaked in syrup, eaten hot." },
+      { "word": "Momos", "hint": "Steamed parcels with a fiery red chutney." }
+    ],
+    "medium": [
+      { "word": "Bhel puri", "hint": "Puffed rice tossed with onion, tomato and tamarind, mixed in front of you." },
+      { "word": "Misal pav", "hint": "A spicy sprout curry, a bun, and a bowl of farsan on top." },
+      { "word": "Litti chokha", "hint": "Roasted wheat balls with mashed brinjal, from the east." },
+      { "word": "Dabeli", "hint": "A sweet-spicy Kutch burger with pomegranate and peanuts." },
+      { "word": "Kulfi falooda", "hint": "Dense frozen milk with rose syrup and thin noodles." },
+      { "word": "Aloo tikki chaat", "hint": "A fried potato patty drowned in curd and chutneys." },
+      { "word": "Ragda pattice", "hint": "Potato patties under a white pea curry." }
+    ],
+    "hard": [
+      { "word": "Sev puri", "hint": "Flat puris, chutneys, and a mountain of thin gram noodles." },
+      { "word": "Bhutte ka kees", "hint": "Grated corn cooked in milk, an Indore speciality." },
+      { "word": "Kothu parotta", "hint": "Parotta chopped on a hot plate with egg and salna." },
+      { "word": "Daulat ki chaat", "hint": "Foamy milk sold at dawn in Old Delhi, gone by noon." },
+      { "word": "Bun maska", "hint": "A soft bun, thick butter, Irani cafe chai." },
+      { "word": "Kalakand", "hint": "Milk reduced to a grainy white square, cut into diamonds." }
+    ]
+  }
+}

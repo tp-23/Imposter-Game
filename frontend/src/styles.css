@@ -14,3 +14,139 @@ body {
   margin: 0 auto;
   padding: 24px 18px;
 }
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.screen-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* The small uppercase label above a title */
+.step {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a89e92;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 0;
+  color: #a89e92;
+  line-height: 1.5;
+}
+
+/* Every boxed group on every screen uses this */
+.card {
+  background: #1d1916;
+  border: 1px solid #322b25;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a89e92;
+}
+
+.add-form {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  background: #14110e;
+  border: 1px solid #322b25;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #f5efe6;
+  font-size: 16px;
+}
+
+/* 16px is the smallest font size that stops iOS zooming in on focus */
+.button {
+  border: 1px solid #322b25;
+  background: #262019;
+  color: #f5efe6;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button.primary {
+  background: #f0a04b;
+  border-color: #f0a04b;
+  color: #17130f;
+}
+
+.button.wide {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+}
+
+.player-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #14110e;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.player-name {
+  font-weight: 600;
+}
+
+.remove {
+  background: none;
+  border: none;
+  color: #a89e92;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.count,
+.empty {
+  margin: 0;
+  font-size: 13px;
+  color: #a89e92;
+}

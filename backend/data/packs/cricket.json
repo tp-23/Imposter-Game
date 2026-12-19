@@ -1,0 +1,34 @@
+{
+  "id": "cricket",
+  "name": "Cricket",
+  "emoji": "🏏",
+  "words": {
+    "easy": [
+      { "word": "Cover drive", "hint": "A shot played through the off side, all wrists and timing." },
+      { "word": "Googly", "hint": "A leg spinner's ball that turns the other way." },
+      { "word": "Hat-trick", "hint": "Three in three. The crowd goes mad." },
+      { "word": "Maiden over", "hint": "Six balls, zero runs." },
+      { "word": "Sachin Tendulkar", "hint": "A number ten shirt, a straight drive, a whole country watching." },
+      { "word": "IPL", "hint": "Two months every year, auctions, cheerleaders, last-ball finishes." },
+      { "word": "Stumped", "hint": "Out of the crease, and the keeper does the rest." },
+      { "word": "Six", "hint": "Over the rope without touching the ground." }
+    ],
+    "medium": [
+      { "word": "Reverse swing", "hint": "The old ball moving the wrong way, usually in the heat." },
+      { "word": "Silly point", "hint": "A fielder crouching very close, right under the batter's nose." },
+      { "word": "Super over", "hint": "Six balls each to settle a tie." },
+      { "word": "Doosra", "hint": "An off spinner's ball that goes the other way. The name means second." },
+      { "word": "DRS", "hint": "Players pointing at the sky, then a big screen with three red lights." },
+      { "word": "Third man", "hint": "A fine-leg fielder behind the wicket on the off side." },
+      { "word": "Helicopter shot", "hint": "A flick of the wrists, popularised by a wicketkeeper captain." }
+    ],
+    "hard": [
+      { "word": "Bodyline", "hint": "A 1932 tactic aimed at the batter's body, and a diplomatic incident." },
+      { "word": "Duckworth-Lewis", "hint": "Two statisticians decide who wins a rain-hit match." },
+      { "word": "Carrom ball", "hint": "Flicked with a finger like a striker, it does not spin like it should." },
+      { "word": "Follow-on", "hint": "Batting again straight away because you are too far behind." },
+      { "word": "Ranji Trophy", "hint": "Domestic red-ball cricket, named after a prince." },
+      { "word": "Sledging", "hint": "Words, not a bat, doing the work from behind the stumps." }
+    ]
+  }
+}
