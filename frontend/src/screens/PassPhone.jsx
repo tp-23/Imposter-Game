@@ -38,8 +38,16 @@ export default function PassPhone({ players, round, onDone }) {
           isImposter ? (
             <>
               <p className="label">You are the imposter</p>
-              <p className="peek-word">{round.hint}</p>
-              <p className="muted tiny">Bluff. Do not get caught.</p>
+              {round.hints_enabled ? (
+                <p className="peek-word">{round.hint}</p>
+              ) : (
+                <p className="peek-word">No hint</p>
+              )}
+              <p className="muted tiny">
+                {round.hints_enabled
+                  ? 'A hint, not the word. Bluff and fit in.'
+                  : 'Listen to the clues and fit in.'}
+              </p>
             </>
           ) : (
             <>

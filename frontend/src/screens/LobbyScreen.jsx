@@ -5,6 +5,12 @@ function makeId() {
   return `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
 }
 
+const DIFFICULTIES = [
+  { id: 'easy', label: 'Easy' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'hard', label: 'Hard' },
+]
+
 export default function Lobby({ players, onPlayersChange, settings, onSettingsChange, onStart }) {
   const [name, setName] = useState('')
   const [themes, setThemes] = useState([])
@@ -41,14 +47,29 @@ export default function Lobby({ players, onPlayersChange, settings, onSettingsCh
   }
 
   function removePlayer(id) {
-    onPlayersChange(players.filter((player) => player.id !== id))
+    const remaining = players.filter((player) => player.id !== id)
+    onPlayersChange(remaining)
+    const maxImposters = Math.max(1, remaining.length - 2)
+    if (settings.imposterCount > maxImposters) {
+      onSettingsChange({ ...settings, imposterCount: maxImposters })
+    }
   }
 
-  function chooseTheme(themeId) {
+  function changeTheme(themeId) {
     onSettingsChange({ ...settings, themeId })
   }
 
+  function changeDifficulty(difficulty) {
+    onSettingsChange({ ...settings, difficulty })
+  }
+
+  const maxImposters = Math.max(1, players.length - 2)
   const canStart = players.length >= 3 && Boolean(settings.themeId)
+
+  function changeImposters(delta) {
+    const next = Math.min(Math.max(1, settings.imposterCount + delta), maxImposters)
+    onSettingsChange({ ...settings, imposterCount: next })
+  }
 
   return (
     <>
@@ -98,6 +119,54 @@ export default function Lobby({ players, onPlayersChange, settings, onSettingsCh
       </section>
 
       <section className="card stack">
+        <div className="spread">
+          <h2 className="label">Imposters</h2>
+          <div className="stepper">
+            <button
+              className="btn btn-small"
+              type="button"
+              onClick={() => changeImposters(-1)}
+              disabled={settings.imposterCount <= 1}
+              aria-label="One fewer imposter"
+            >
+              −
+            </button>
+            <span className="stepper-value">{settings.imposterCount}</span>
+            <button
+              className="btn btn-small"
+              type="button"
+              onClick={() => changeImposters(1)}
+              disabled={settings.imposterCount >= maxImposters}
+              aria-label="One more imposter"
+            >
+              +
+            </button>
+          </div>
+        </div>
+        <p className="muted tiny">
+          {players.length < 3
+            ? 'Add 3 players first.'
+            : `Maximum ${maxImposters} with ${players.length} players, so at least 2 stay on the crew.`}
+        </p>
+      </section>
+
+      <section className="card stack">
+        <h2 className="label">Difficulty</h2>
+        <div className="segmented">
+          {DIFFICULTIES.map((level) => (
+            <button
+              key={level.id}
+              type="button"
+              className={`seg ${settings.difficulty === level.id ? 'is-active' : ''}`}
+              onClick={() => changeDifficulty(level.id)}
+            >
+              {level.label}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card stack">
         <h2 className="label">Theme</h2>
 
         {themeError && <p className="error">Could not load themes: {themeError}</p>}
@@ -108,16 +177,46 @@ export default function Lobby({ players, onPlayersChange, settings, onSettingsCh
               key={theme.id}
               type="button"
               className={`theme-card ${theme.id === settings.themeId ? 'is-active' : ''}`}
-              onClick={() => chooseTheme(theme.id)}
+              onClick={() => changeTheme(theme.id)}
             >
               <span className="theme-emoji">{theme.emoji}</span>
               <span>{theme.name}</span>
               <span className="count">
-                {theme.counts.easy + theme.counts.medium + theme.counts.hard} words
+                {theme.counts[settings.difficulty] ?? 0} {settings.difficulty}
               </span>
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="card">
+        <label className="toggle-row">
+          <span>
+            Hints for the imposter
+            <span className="count">The imposter sees a vague line, not the word</span>
+          </span>
+          <input
+            type="checkbox"
+            checked={settings.hintsEnabled}
+            onChange={(event) =>
+              onSettingsChange({ ...settings, hintsEnabled: event.target.checked })
+            }
+          />
+        </label>
+
+        <label className="toggle-row">
+          <span>
+            Time limit per clue
+            <span className="count">30 seconds each, counted on screen</span>
+          </span>
+          <input
+            type="checkbox"
+            checked={settings.timerEnabled}
+            onChange={(event) =>
+              onSettingsChange({ ...settings, timerEnabled: event.target.checked })
+            }
+          />
+        </label>
       </section>
 
       <button className="btn btn-primary btn-wide" disabled={!canStart} onClick={onStart}>
